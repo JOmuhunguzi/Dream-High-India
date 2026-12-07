@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /php/
+Disallow: /thank-you.html
+
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
