@@ -1,0 +1,9 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local overrides (never commit real secrets)
+php/config.local.php
+*.log
