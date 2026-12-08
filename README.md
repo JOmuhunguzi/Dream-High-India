@@ -4,6 +4,8 @@ Website for Dream High India, an international education consultancy based in Ug
 
 Plain HTML, CSS and JavaScript, with PHP for the two forms. No build step and no frameworks.
 
+Live static site: https://jomuhunguzi.github.io/Dream-High-India/
+
 ## Folder structure
 
 ```
@@ -12,7 +14,7 @@ dream-high-india/
 ├── partners.html         Become a Recruitment Partner page
 ├── thank-you.html        Shown after a form is sent (when JavaScript is off)
 ├── privacy.html          Privacy notice
-├── robots.txt / sitemap.xml   For search engines (replace YOUR-DOMAIN)
+├── robots.txt / sitemap.xml   For search engines
 ├── css/
 │   └── style.css         All styles (design tokens at the top)
 ├── js/
@@ -39,6 +41,7 @@ dream-high-india/
 
 PHP needs a host that runs PHP, for example cPanel shared hosting (common with Ugandan and international hosts).
 Static-only hosts (Netlify, GitHub Pages) will show the pages but the forms won't work.
+The current GitHub Pages deployment is static; use a PHP-capable host to enable form submissions.
 
 Deploy options:
 1. **cPanel Git Version Control:** connect this GitHub repo and deploy `main` to `public_html`.
