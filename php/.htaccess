@@ -1,0 +1,7 @@
+# Only the form handler may be called from the web
+<FilesMatch "\.php$">
+  Require all denied
+</FilesMatch>
+<Files "form-handler.php">
+  Require all granted
+</Files>
