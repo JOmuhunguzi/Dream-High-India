@@ -83,4 +83,76 @@
         });
     });
   });
+
+  /* ---------- 4. Live chat buttons (JivoChat) ----------
+     Any link with data-chat opens the JivoChat window.
+     If JivoChat isn't loaded (not installed yet, blocked, offline),
+     the link works as normal and takes the visitor to the form. */
+  document.querySelectorAll('[data-chat]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (window.jivo_api && typeof window.jivo_api.open === 'function') {
+        var result = window.jivo_api.open();
+        if (!result || result.result !== 'fail') {
+          e.preventDefault();
+        }
+      }
+    });
+  });
+
+  /* ---------- 5. Testimonials: show / hide the full text ---------- */
+  document.querySelectorAll('.tcard__toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.tcard');
+      var open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Show less' : 'Show full testimonial');
+      btn.textContent = open ? '−' : '+';
+    });
+  });
+
+  /* ---------- 6. Hero slideshow ----------
+     Changes slide every 7 seconds, pauses while hovered or focused,
+     and stays still for visitors who have reduced motion turned on. */
+  var slider = document.querySelector('.slider');
+  if (slider) {
+    var slides = slider.querySelectorAll('.slide');
+    var dots = slider.querySelectorAll('.slider__dot');
+    var current = 0, timer = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) {
+        var on = n === current;
+        s.classList.toggle('is-active', on);
+        if (on) { s.removeAttribute('aria-hidden'); } else { s.setAttribute('aria-hidden', 'true'); }
+        s.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+      });
+      dots.forEach(function (d, n) {
+        if (n === current) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+      });
+    }
+    function play() { if (!still && !timer) { timer = setInterval(function () { show(current + 1); }, 7000); } }
+    function pause() { clearInterval(timer); timer = null; }
+
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); pause(); play(); }); });
+    slider.addEventListener('mouseenter', pause);
+    slider.addEventListener('mouseleave', play);
+    slider.addEventListener('focusin', pause);
+    slider.addEventListener('focusout', play);
+    show(0);
+    play();
+  }
+
+  /* ---------- 7. Blog filter tabs ---------- */
+  var tabs = document.querySelectorAll('.tab[data-filter]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var f = tab.getAttribute('data-filter');
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+      document.querySelectorAll('.post-grid [data-category]').forEach(function (card) {
+        card.hidden = !(f === 'all' || card.getAttribute('data-category') === f);
+      });
+    });
+  });
 })();
